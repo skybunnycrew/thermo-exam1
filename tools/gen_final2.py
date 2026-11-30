@@ -454,8 +454,9 @@ def build(nvar=24, seed=20261123):
     for T in XT:
         rng = random.Random(seed + sum(map(ord, T["id"])) * 13)
         seen, vs, tries = set(), [], 0
-        while len(vs) < nvar and tries < 8000:
+        while (len(vs) < nvar or sum(not v["_mis"] for v in vs) < nvar) and tries < 8000:
             tries += 1
+            a17.TOUCHED.clear()
             try:
                 stem, parts, steps, ctx, p = T["fn"](rng)
             except (AssertionError, ValueError, IndexError, ZeroDivisionError, KeyError):
@@ -464,8 +465,9 @@ def build(nvar=24, seed=20261123):
             seen.add(stem)
             steps = [GE.shuffle_mc(s, rng) for s in steps]
             assert [s["n"] for s in steps] == list(range(1, 9)), (T["id"], [s["n"] for s in steps])
-            vs.append({"stem": stem, "fig": None, "parts": parts, "steps": steps, "ctx": ctx, "_p": p})
-        assert len(vs) == nvar, (T["id"], len(vs), tries)
+            vs.append({"stem": stem, "fig": None, "parts": parts, "steps": steps, "ctx": ctx, "_p": p, "_mis": bool(a17.TOUCHED)})
+        assert sum(not v["_mis"] for v in vs) >= nvar, (T["id"], len(vs), tries)
+        vs = a17.clear_of_misprints(vs, nvar)    # no version may rest on a misprinted A-17 cell
         out.append({k: T[k] for k in ("id", "title", "ch", "slot", "pts", "tier", "grp", "note", "us") if T.get(k)} | {"v": vs})
     return out
 
