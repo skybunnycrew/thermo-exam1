@@ -74,7 +74,7 @@ card("S302", 3, "Steam at 15 MPa and 350 °C.",
         "Rule 1: tables first, and never ideal gas for water vapor."),
       q("Compare T with T<sub>sat</sub> at 15 MPa (342.2 °C). The phase is…", ["Superheated vapor (just barely)", "Compressed liquid", "Saturated mixture", "Supercritical"], 0,
         "T &gt; T<sub>sat</sub> at that P means superheated. Look in A-6, 15 MPa block.")],
-     trap="Picking ideal gas for 'steam'. Near the dome at 15 MPa it's off by about 30%.", tricky=True, src="Class setup sprint")
+     trap="Picking ideal gas for 'steam'. Near the dome at 15 MPa the ideal-gas v comes out about two-thirds too large (Z ≈ 0.60).", tricky=True, src="Class setup sprint")
 card("S303", 3, "A rigid tank of R-134a is heated from 200 kPa to 800 kPa.",
      [q("Which property is the same at both states?", ["Specific volume v", "Temperature", "Quality", "Enthalpy"], 0, "Rigid and sealed: fixed mass and fixed volume, so v<sub>2</sub> = v<sub>1</sub>."),
       q("How do you fix state 2?", ["P<sub>2</sub> = 800 kPa and v<sub>2</sub> = v<sub>1</sub>", "P<sub>2</sub> and T<sub>1</sub>", "P<sub>2</sub> alone", "T<sub>2</sub> = T<sub>1</sub>"], 0,

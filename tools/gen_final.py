@@ -345,7 +345,7 @@ def F6(rng):
     Qin = m * R_ * TH * math.log(r); W_ = m * R_ * (TH - TL) * math.log(r); Wdot = W_ * rpm / 60; eta = 1 - TL / TH
     Qreg = m * cv_ * (TH - TL); eta_nr = W_ / (Qin + Qreg)
     stem = (f"An ideal Stirling engine holds {m:g} kg of {gas}. It runs between {TH} K and {TL} K with a maximum-to-minimum volume ratio of {r:g}, and completes one cycle per revolution at {rpm} rpm. "
-            f"Determine (a) the heat added per cycle at {TH} K, (b) the net work per cycle, (c) the power output, and (d) the thermal efficiency if the engine had no regenerator, "
+            f"Use constant specific heats at room temperature (Table A-2a). Determine (a) the heat added per cycle at {TH} K, (b) the net work per cycle, (c) the power output, and (d) the thermal efficiency if the engine had no regenerator, "
             "so that the heat for the constant-volume warming also had to come from the hot source.")
     parts = [part("a", "Heat in per cycle, Q<sub>H</sub>", "kJ", Qin, 0.01, 5, [(m * R_ * TH * r, "Isothermal expansion: Q = mRT ln(V<sub>max</sub>/V<sub>min</sub>), with a logarithm."), (Qin + Qreg, "With an ideal regenerator, the constant-volume heating comes from the regenerator, not the source.")]),
              part("b", "Net work per cycle, W<sub>net</sub>", "kJ", W_, 0.01, 5, [(Qin, "That's the heat in. The engine rejects mRT<sub>L</sub> ln r at the cold side.")]),
@@ -357,10 +357,13 @@ def F6(rng):
                 ["Two isotherms (T<sub>H</sub> and T<sub>L</sub>) joined by two constant-volume lines; on T-s, two horizontal lines joined by two curves that the regenerator connects",
                  "Two isentropes and two constant-volume lines (that's Otto)", "Two isotherms and two isentropes (that's Carnot)", "Two isotherms and two constant-pressure lines (that's Ericsson)"],
                 0, "Swap Carnot's isentropes for constant-volume steps, then let a regenerator store the heat from one constant-volume step and give it back in the other. All outside heat then crosses at T<sub>H</sub> and T<sub>L</sub>, so the efficiency equals Carnot."),
-             cyc_assume([f"{m:g} kg of {gas}", f"T<sub>H</sub> = {TH} K, T<sub>L</sub> = {TL} K", f"V<sub>max</sub>/V<sub>min</sub> = {r:g}", f"{rpm} rpm, one cycle per revolution"],
+             assume([f"{m:g} kg of {gas}", f"T<sub>H</sub> = {TH} K, T<sub>L</sub> = {TL} K", f"V<sub>max</sub>/V<sub>min</sub> = {r:g}", f"{rpm} rpm, one cycle per revolution"],
                         ["Q<sub>H</sub> (kJ)", "W<sub>net</sub> (kJ)", "Ẇ (kW)", "η<sub>no regen</sub> (%)"],
-                        [("ideal", True, f"{gas.capitalize()} far from its critical point: Z ≈ 1."), ("intrev", True, "Ideal cycle."), ("isoT", True, "Ideal Stirling."), ("regenI", True, "For parts (a) to (c)."),
-                         ("stationary", True, "Standard for cycles."), ("coldair", False, "The working gas is given; use its own R and c<sub>v</sub> (A-2a)."), ("constP", False, "Stirling's regeneration is at constant volume.")]),
+                        [("closed", True, f"Reciprocating engine: the {gas} in the cylinder is a closed system."),
+                         ("ideal", True, f"{gas.capitalize()} far from its critical point: Z ≈ 1."), ("constc", True, "The problem says so (rule 4)."), ("intrev", True, "Ideal cycle."), ("isoT", True, "Ideal Stirling."), ("regenI", True, "For parts (a) to (c)."),
+                         ("stationary", True, "Standard for cycles.")]
+                        + ([] if gas == "air" else [("coldair", False, f"The working gas is {gas}, not air: use its own R and c<sub>v</sub> (A-2a).")])
+                        + [("constP", False, "Stirling's regeneration is at constant volume.")]),
              multi([("Isothermal: Q = W = mRT ln(V<sub>2</sub>/V<sub>1</sub>)", True, ""), ("W<sub>net</sub> = mR(T<sub>H</sub> − T<sub>L</sub>) ln r", True, ""), ("Constant volume: Q = mc<sub>v</sub>ΔT", True, ""),
                     ("η<sub>Stirling</sub> = 1 − T<sub>L</sub>/T<sub>H</sub> with an ideal regenerator", True, ""), (FIRST_CL, True, ""), ("Q = mc<sub>p</sub>ΔT for the regenerator steps", False, "Stirling's regeneration is at constant volume.")], FIRST_CL),
              strike_closed({"Qout": (["dir"], "Heat comes in during the hot expansion."), "Win": (["dir"], "The gas expands: work goes out."), "dU": (["isoT"], "Ideal gas at constant T: ΔU = 0."),
@@ -507,8 +510,9 @@ def build_new(nvar=24, seed=20261111):
     for T in FT:
         rng = random.Random(seed + sum(map(ord, T["id"])) * 11)
         seen, vs, tries = set(), [], 0
-        while len(vs) < nvar and tries < 8000:
+        while (len(vs) < nvar or sum(not v["_mis"] for v in vs) < nvar) and tries < 8000:
             tries += 1
+            a17.TOUCHED.clear()
             try:
                 stem, parts, steps, ctx, p = T["fn"](rng)
             except (AssertionError, ValueError, IndexError, ZeroDivisionError, KeyError):
@@ -517,8 +521,9 @@ def build_new(nvar=24, seed=20261111):
             seen.add(stem)
             steps = [GE.shuffle_mc(s, rng) for s in steps]
             assert [s["n"] for s in steps] == list(range(1, 9)), (T["id"], [s["n"] for s in steps])
-            vs.append({"stem": stem, "fig": None, "parts": parts, "steps": steps, "ctx": ctx, "_p": p})
-        assert len(vs) == nvar, (T["id"], len(vs), tries)
+            vs.append({"stem": stem, "fig": None, "parts": parts, "steps": steps, "ctx": ctx, "_p": p, "_mis": bool(a17.TOUCHED)})
+        assert sum(not v["_mis"] for v in vs) >= nvar, (T["id"], len(vs), tries)
+        vs = a17.clear_of_misprints(vs, nvar)    # no version may rest on a misprinted A-17 cell
         out.append({k: T[k] for k in ("id", "title", "ch", "slot", "pts", "tier", "grp", "note") if T.get(k) is not None} | {"v": vs})
     return out
 

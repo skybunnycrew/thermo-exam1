@@ -236,10 +236,11 @@ card("isen", "Nitrogen expands isentropically in a turbine from 1000 K and 1 MPa
      W("Rule 5: nitrogen uses its own ideal-gas table, A-18.",
        "Rule 7: s̄°<sub>2</sub> = s̄°<sub>1</sub> + R<sub>u</sub> ln(0.1) with R<sub>u</sub> = 8.314 kJ/kmol·K. Find T<sub>2</sub> where A-18 lists that s̄°.",
        "A-17's P<sub>r</sub> column is computed for air only."), 7)
-card("isen", "A Brayton cycle runs with pressure ratio 10 and compressor inlet at 300 K. The problem says \"cold-air-standard.\"",
+# M43: an air compressor since the Nov 11 scope pass (patch_challenge.py swapped it on the page); kept in step here.
+card("isen", "An ideal (isentropic) air compressor raises the pressure by a factor of 10 from 300 K. The problem says to use constant specific heats at room temperature.",
      [q(ISO, [KREL + ", k = 1.4", PR, S21], 0)],
      W("Rule 4: the problem told you: constant specific heats at room temperature.",
-       "Rule 7: T<sub>2s</sub> = 300(10)<sup>0.2857</sup> = 579 K. Same relation for the turbine."), 7)
+       "Rule 7: T<sub>2s</sub> = 300(10)<sup>0.2857</sup> = 579 K."), 7)
 card("isen", "A Diesel engine compresses air with compression ratio 18 from 300 K. No mention of cold-air-standard.",
      [q(ISO, [VR, KRELV + ", k = 1.4", PR], 0)],
      W("Rule 4: the temperature will climb past 900 K, a large ΔT, so A-17.",
@@ -297,7 +298,7 @@ RULES = [
     ("Water or R-134a?", "Use its own tables in every phase: steam A-4 to A-7, R-134a A-11 to A-13. Never PV = mRT, never cΔT, never the Z chart."),
     ("A gas?", "Ideal gas only when it acts like one. If P is high or T is near the critical temperature, check Z on the compressibility chart (A-15)."),
     ("Noble gas (He, Ar, Ne)?", "Constant c<sub>p</sub> and c<sub>v</sub> from A-2a, at any temperature. k = 1.667."),
-    ("Air?", "Small ΔT near room temperature: constant c from A-2a (k = 1.4). Large ΔT: Table A-17. If the problem says \"constant specific heats\" or \"cold-air-standard,\" use constant c."),
+    ("Air?", "Every temperature below about 500 K (440 °F): constant c from A-2a (k = 1.4). Any temperature at or above 500 K: Table A-17. A small ΔT near room temperature stays under the line; a large ΔT usually crosses it. If the problem says \"constant specific heats\" or \"cold-air-standard,\" use constant c."),
     ("N₂, O₂, CO₂, CO, H₂?", "Their own ideal-gas tables, A-18 to A-22. Values are per kmol: divide by M."),
     ("c<sub>v</sub> or c<sub>p</sub>?", "With constant c: Δu = c<sub>v</sub>ΔT and Δh = c<sub>p</sub>ΔT. With a table (A-17 to A-22), read u or h instead. Closed and rigid: Δu. Closed at constant P: Δh. Steady flow: Δh."),
     ("Isentropic?", "Tables: s<sub>2</sub> = s<sub>1</sub>. Constant c: k-relations. A-17: P<sub>r</sub> for a pressure ratio, v<sub>r</sub> for a volume ratio. A-18 to A-22: s̄°<sub>2</sub> = s̄°<sub>1</sub> + R<sub>u</sub> ln(P<sub>2</sub>/P<sub>1</sub>)."),
