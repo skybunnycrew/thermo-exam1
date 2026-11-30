@@ -37,6 +37,7 @@ Requires `pip install CoolProp numpy scipy`. Paths in `patch_site.py` point at t
 - The final-exam challenge set (Rankine and the held Brayton problems) lives in the private Thermo repo until Matthew says to publish it.
 
 ## Cycle animations (Nov 23, 2026)
+- **Moved Nov 30, 2026.** `cycles.html` and `otto-diesel.html` now live in STEM-EvCC/thermo-tools (`animations/`) and are published on the Thermo Tools site. They were removed from this repo; the nav link is now "More tools ↗" to that site. The notes below are kept as history.
 - `cycles.html`: Thermo Cycle Quest, an NES-style page with every course cycle animated (Otto, Diesel, Dual, Stirling, Ericsson, Brayton with an optional ideal regenerator, turbojet, a 'Carnot vapor?' level showing why nobody builds it, and Rankine ideal and with an 85% turbine). Each device moves in step with its state point on P-v and T-s, with a COMPARE screen. One self-contained file (fonts and data embedded). Source and data generator: private Thermo repo, `02 Lecture Decks and Activities/Interactive - Thermo Cycle Quest (Nov 24)` and `09 Build Source/Week 10 live lecture (Nov 24)`.
 - `otto-diesel.html`: the Nov 17 Otto and Diesel page (engine cross-section, P-v, ideal vs. real models, 2- and 4-stroke), with a back link added.
 - `index.html` gets one new nav link, 'Cycle animations', to `cycles.html`. Matthew asked for these to be public (Nov 23), after Exam 2. (The final-exam problems were published later the same day; see below.)
