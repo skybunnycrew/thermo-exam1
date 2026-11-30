@@ -68,7 +68,7 @@ def X1(rng):
     steps = [self_step("Find T<sub>2</sub>, q<sub>in</sub>, η and MEP for an ideal Diesel cycle, with air properties from Table A-17. Plan: v<sub>r</sub> carries you along each isentrope; constant pressure sets T<sub>3</sub> = r<sub>c</sub>T<sub>2</sub>."),
              dia("Which P-v diagram is the Diesel cycle?", PV, 1, "Diesel: isentropic compression, heat added at constant pressure (horizontal), isentropic expansion, heat rejected at constant volume."),
              cyc_assume([f"r = {r}, r<sub>c</sub> = {rc}", f"P<sub>1</sub> = {P1} kPa, T<sub>1</sub> = {T1} K"], ["T<sub>2</sub> (K)", "q<sub>in</sub> (kJ/kg)", "η<sub>th</sub> (%)", "MEP (kPa)"],
-                        [("airstd", True, f"Rule 4: the air goes from {T1} K to about {sg(T3, 2)} K, a large ΔT, and the problem asks for variable specific heats."),
+                        [("airstd", True, f"Rule 4: the air goes from {T1} K to about {sg(T3, 2)} K, far above 500 K, and the problem asks for variable specific heats."),
                          ("intrev", True, "Ideal cycle: compression and expansion are isentropic."), ("constP", True, "Diesel heat addition happens at constant pressure.", "Heat addition (2→3) happens at constant pressure."),
                          ("stationary", True, "Standard for cycles."), ("coldair", False, "The problem asks for variable specific heats."), ("constv", False, "That's Otto's heat addition.")]),
              multi([("v<sub>r2</sub> = v<sub>r1</sub>/r and v<sub>r4</sub> = v<sub>r3</sub>(v<sub>4</sub>/v<sub>3</sub>) = v<sub>r3</sub>(r/r<sub>c</sub>)", True, ""), ("T<sub>3</sub> = r<sub>c</sub>T<sub>2</sub> (ideal gas at constant P)", True, ""),

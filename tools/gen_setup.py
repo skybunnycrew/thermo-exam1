@@ -128,8 +128,8 @@ card("S405", 4, "Air in a piston-cylinder is compressed polytropically, PV<sup>1
       q("Is there heat transfer?", ["Yes, in general: get it from the first law after finding W<sub>b</sub> and ΔU", "No: polytropic means adiabatic", "Only if n = k", "Only if T rises"], 0, "Polytropic is not adiabatic unless n = k.")],
      trap="Using k in place of n, or assuming polytropic means adiabatic.", tricky=True)
 card("S406", 4, "Air at 300 K is heated to 1000 K in a rigid tank. Find the heat added per kg.",
-     [q("Property model?", ["Ideal gas with A-17 (large ΔT)", "Constant c<sub>v</sub> from A-2a at 300 K", "Steam tables", "Compressibility chart"], 0,
-        "Rule 4: air with a large ΔT uses A-17. A 700 K rise is large."),
+     [q("Property model?", ["Ideal gas with A-17 (it goes above 500 K)", "Constant c<sub>v</sub> from A-2a at 300 K", "Steam tables", "Compressibility chart"], 0,
+        "Rule 4: air at or above 500 K uses A-17. This air reaches 1000 K."),
       q("Working equation", ["Q<sub>in</sub> = m(u<sub>2</sub> − u<sub>1</sub>)", "Q<sub>in</sub> = m(h<sub>2</sub> − h<sub>1</sub>)", "Q<sub>in</sub> = mc<sub>p</sub>ΔT", "Q<sub>in</sub> = mRΔT"], 0, "Rigid: no boundary work, so Q = ΔU; read u from A-17.")])
 card("S407", 4, "A 2 kg aluminum block at 200 °C is dropped into an insulated tank holding 10 kg of water at 20 °C. Find the final temperature.",
      [q("Best system?", ["Block + water together: insulated, so Q = 0 across the boundary", "The block alone", "The water alone", "A control volume"], 0,
@@ -180,7 +180,7 @@ card("S507", 5, "A jet engine diffuser slows air from 250 m/s to nearly zero.",
      [q("Which terms stay?", SFTERMS, [4, 5], "Adiabatic, no work, Δh and ΔKE.", multi=True),
       q("What does the temperature do?", ["Rises: the KE becomes enthalpy", "Falls", "Stays the same", "Drops to zero"], 0, "h<sub>2</sub> = h<sub>1</sub> + V<sub>1</sub>²/2. Ram heating.")])
 card("S508", 5, "Exhaust gas (treat as air) cools from 800 K to 400 K in a heat-recovery unit that warms water for a school.",
-     [q("Property model for the exhaust?", ["Ideal gas with A-17 (large ΔT)", "Constant c<sub>p</sub> at 300 K", "Steam tables", "Incompressible"], 0, "A 400 K swing is large: A-17."),
+     [q("Property model for the exhaust?", ["Ideal gas with A-17 (it's above 500 K)", "Constant c<sub>p</sub> at 300 K", "Steam tables", "Incompressible"], 0, "Rule 4: the gas enters at 800 K, above 500 K, so A-17."),
       q("For the water side?", ["h<sub>f</sub> at T from A-4", "A-17", "Ideal gas", "c<sub>p</sub> = 1.005"], 0, "Liquid water: tables first.")])
 card("S509", 5, "A hydroelectric plant: water falls from a reservoir 90 m above the turbine and leaves into a river at about the same speed it entered.",
      [q("What drives the work?", ["ΔPE: ṁg(z<sub>1</sub> − z<sub>2</sub>)", "Δh", "Heat from the sun", "ΔKE"], 0, "Liquid water at nearly constant T: Δh is tiny next to the drop in height."),
@@ -221,7 +221,7 @@ card("S701", 7, "Argon is compressed from 14 psia to 200 psia in a compressor wi
      trap="Flipping the compressor efficiency ratio.", tricky=True, src="Class setup sprint")
 card("S702", 7, "CO<sub>2</sub> in a rigid tank is heated by a resistor.",
      [q("Which term of the ideal-gas Δs drops out?", ["R ln(v<sub>2</sub>/v<sub>1</sub>): the volume doesn't change", "c<sub>v</sub> ln(T<sub>2</sub>/T<sub>1</sub>)", "Both", "Neither"], 0, "Δs = c<sub>v</sub> ln(T<sub>2</sub>/T<sub>1</sub>) + R ln(v<sub>2</sub>/v<sub>1</sub>); rigid makes the second zero."),
-      q("If ΔT is large, better to use…", ["The CO<sub>2</sub> table (A-20): s° values", "A-17 (that's air)", "Steam tables", "Constant c<sub>v</sub> regardless"], 0, "CO<sub>2</sub> has its own ideal-gas table.")], src="Class setup sprint")
+      q("Unless the problem hands you a constant c<sub>v</sub>, where do the properties come from?", ["The CO<sub>2</sub> table (A-20): s° values", "A-17 (that's air)", "Steam tables", "Constant c<sub>v</sub> regardless"], 0, "Rule 5: CO<sub>2</sub> has its own ideal-gas table.")], src="Class setup sprint")
 card("S703", 7, "A tank of hot water loses heat to 300 K surroundings until it cools to 300 K. Find the total entropy generated.",
      [q("Which systems?", ["The water (ΔS<sub>water</sub> &lt; 0) plus the surroundings as a reservoir (ΔS<sub>surr</sub> = Q/T<sub>0</sub>)", "The water only", "The surroundings only", "A control volume"], 0,
         "The water's entropy falls; the surroundings gain more. S<sub>gen</sub> = ΔS<sub>water</sub> + Q<sub>out</sub>/T<sub>0</sub> &gt; 0."),
