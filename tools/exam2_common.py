@@ -25,7 +25,7 @@ LIB = {
     "ideal":     ("Ideal gas", "Ideal gas: Pv = RT."),
     "constc":    ("Constant c", "Constant specific heats at room temperature (Table A-2a)."),
     "noble":     ("Noble gas, constant c", "A noble (monatomic) gas: its c<sub>p</sub> and c<sub>v</sub> are constant at any temperature (Table A-2a)."),
-    "a17":       ("Variable c, Table A-17", "Large temperature change: air properties from the ideal-gas table, A-17."),
+    "a17":       ("Variable c, Table A-17", "Variable specific heats: air properties from the ideal-gas table, A-17."),
     "steam":     ("Steam tables", "Water properties from the steam tables (A-4 to A-6), in every phase."),
     "r134":      ("R-134a tables", "R-134a properties from its own tables (A-11 to A-13)."),
     "liqT":      ("Liquid ≈ saturated liquid at T", "Liquid water below 5 MPa: h ≈ h<sub>f</sub> at the same temperature (Table A-4)."),

@@ -96,20 +96,20 @@ card("gas", "Helium in a party balloon warms from 20 °C to 60 °C.",
 card("gas", "Argon in a rigid tank is heated from 300 K to 1500 K.",
      [q(SRC, [IGC, A17, IGT, ZC], 0)],
      W("Rule 3: argon is a noble gas. Its c<sub>v</sub> stays constant even across a 1200 K change.",
-       "So the big ΔT doesn't push you to a table: Δu = c<sub>v</sub>ΔT with c<sub>v</sub> = 0.3122 kJ/kg·K (A-2a) is exact for an ideal monatomic gas.",
-       "Contrast with air, where a ΔT this large needs A-17."), 3)
+       "So going far above 500 K doesn't push you to a table: Δu = c<sub>v</sub>ΔT with c<sub>v</sub> = 0.3122 kJ/kg·K (A-2a) is exact for an ideal monatomic gas.",
+       "Contrast with air, which needs A-17 once it reaches 500 K."), 3)
 card("gas", "Air in a bike tire warms from 20 °C to 45 °C in the sun.",
      [q(SRC, [IGC, A17, ZC, IGT], 0)],
-     W("Rule 4: air with a small ΔT near room temperature: constant specific heats from A-2a (c<sub>v</sub> = 0.718 kJ/kg·K).",
+     W("Rule 4: the air stays far below 500 K: constant specific heats from A-2a (c<sub>v</sub> = 0.718 kJ/kg·K).",
        "Over 25 °C, c<sub>v</sub> barely changes, so A-17 would give the same answer with more work."), 4)
 card("gas", "Air is compressed in a gas-turbine compressor from 300 K to 650 K.",
      [q(SRC, [A17, IGC, IGT, ZC], 0)],
-     W("Rule 4: air with a large ΔT: use Table A-17.",
+     W("Rule 4: the air goes above 500 K: use Table A-17.",
        "c<sub>p</sub> of air rises from about 1.005 at 300 K to about 1.06 kJ/kg·K at 650 K, so a single constant c<sub>p</sub> drifts.",
        "w<sub>in</sub> = h<sub>2</sub> − h<sub>1</sub> with both h values read from A-17."), 4)
 card("gas", "Air in a diesel engine cylinder is heated from 900 K to 2000 K during combustion (air-standard model).",
      [q(SRC, [A17, IGC, IGT], 0)],
-     W("Rule 4: large ΔT, so A-17.",
+     W("Rule 4: far above 500 K, so A-17.",
        "Between 900 K and 2000 K, air's c<sub>p</sub> climbs about 10%. Use h or u from A-17 at each temperature.",
        "If the problem said \"cold-air-standard\" or \"constant specific heats,\" you'd switch to A-2a."), 4)
 card("gas", "Nitrogen in a heat-treating furnace is heated from 300 K to 900 K.",
@@ -150,14 +150,14 @@ card("gas", "Neon in a sign tube is heated from 300 K to 900 K at constant volum
        "Monatomic gases only store energy as motion, so c<sub>v</sub> = (3/2)R exactly."), 3)
 card("gas", "Air in a sealed room is heated from 15 °C to 22 °C.",
      [q(SRC, [IGC, A17, ZC], 0), q(WHICHC, [CV, CPP], 0)],
-     W("Rule 4: small ΔT for air: constant specific heats, A-2a.",
+     W("Rule 4: the air stays far below 500 K: constant specific heats, A-2a.",
        "Rule 6: sealed and rigid means no boundary work, so the first law is Q<sub>in</sub> = ΔU = mc<sub>v</sub>ΔT."), 4)
 
 # ------------------------------------------------------------------ c_v or c_p
 card("cvcp", "A rigid tank of air is heated from 20 °C to 70 °C. Find Q.",
      [q(WHICHC, [CV, CPP], 0)],
      W("Rule 6: closed and rigid, so W<sub>b</sub> = 0.",
-       "First law: Q<sub>in</sub> = ΔU = mc<sub>v</sub>(T<sub>2</sub> − T<sub>1</sub>), with c<sub>v</sub> = 0.718 kJ/kg·K (small ΔT, A-2a)."), 6)
+       "First law: Q<sub>in</sub> = ΔU = mc<sub>v</sub>(T<sub>2</sub> − T<sub>1</sub>), with c<sub>v</sub> = 0.718 kJ/kg·K (below 500 K, A-2a)."), 6)
 card("cvcp", "Air in a piston-cylinder is heated at constant pressure from 25 °C to 75 °C. Find Q.",
      [q(WHICHC, [CPP, CV], 0)],
      W("Rule 6: closed system at constant P: Q<sub>in</sub> − W<sub>b,out</sub> = ΔU, and W<sub>b</sub> = PΔV.",
@@ -183,14 +183,14 @@ card("cvcp", "Air in a piston-cylinder is compressed polytropically (n = 1.3) fr
 card("cvcp", "Two air streams, one at 20 °C and one at 50 °C, mix steadily in an insulated duct. Find the exit temperature.",
      [q(WHICHC, [CPP, CV], 0)],
      W("Rule 6: steady flow: ṁ<sub>1</sub>h<sub>1</sub> + ṁ<sub>2</sub>h<sub>2</sub> = ṁ<sub>3</sub>h<sub>3</sub>.",
-       "With constant c<sub>p</sub> (small ΔT, rule 4), the c<sub>p</sub> cancels and T<sub>3</sub> is the mass-weighted average."), 6)
+       "With constant c<sub>p</sub> (below 500 K, rule 4), the c<sub>p</sub> cancels and T<sub>3</sub> is the mass-weighted average."), 6)
 card("cvcp", "A weather balloon's helium is heated by sunlight while the balloon expands at constant pressure.",
      [q(WHICHC, [CPP, CV], 0)],
      W("Rule 6: closed system at constant P, so Q<sub>in</sub> = ΔH = mc<sub>p</sub>ΔT.",
        "Noble gas (rule 3): c<sub>p</sub> = 5.1926 kJ/kg·K."), 6)
 card("cvcp", "A rigid tank of nitrogen is heated from 300 K to 800 K. Which property do you read from A-18?",
      [q("Which value from the table?", ["ū (internal energy)", "h̄ (enthalpy)", "s̄°"], 0)],
-     W("Rule 5: nitrogen over a large ΔT uses its own table, A-18.",
+     W("Rule 5: nitrogen uses its own ideal-gas table, A-18.",
        "Rule 6: rigid and closed, so Q<sub>in</sub> = ΔU. Read ū at both temperatures, subtract, and divide by M = 28.013.",
        "The c<sub>v</sub>-versus-c<sub>p</sub> choice shows up in the table as ū versus h̄."), 6)
 
@@ -209,7 +209,7 @@ card("isen", "Air is compressed isentropically from 100 kPa and 300 K to 800 kPa
        "T<sub>2</sub> = T<sub>1</sub>(P<sub>2</sub>/P<sub>1</sub>) would be the ideal-gas law with v held constant, which isn't this process."), 7)
 card("isen", "Air expands isentropically in a gas turbine from 1400 K and 1.2 MPa to 100 kPa. Use variable specific heats.",
      [q(ISO, [PR, KREL + ", k = 1.4", VR, S21], 0)],
-     W("Rule 4: large ΔT with variable specific heats: A-17.",
+     W("Rule 4: far above 500 K, and the problem asks for variable specific heats: A-17.",
        "Rule 7: pressures are given, so use the relative pressure: P<sub>r2</sub> = P<sub>r1</sub>(100/1200). Read P<sub>r1</sub> at 1400 K, then find T<sub>2</sub> and h<sub>2</sub> where P<sub>r</sub> = P<sub>r2</sub>.",
        "v<sub>r</sub> is the volume-ratio version, for when you know v<sub>2</sub>/v<sub>1</sub> instead."), 7)
 card("isen", "An Otto cycle compresses air with compression ratio r = 8 from 300 K. Use variable specific heats.",
@@ -243,11 +243,11 @@ card("isen", "An ideal (isentropic) air compressor raises the pressure by a fact
        "Rule 7: T<sub>2s</sub> = 300(10)<sup>0.2857</sup> = 579 K."), 7)
 card("isen", "A Diesel engine compresses air with compression ratio 18 from 300 K. No mention of cold-air-standard.",
      [q(ISO, [VR, KRELV + ", k = 1.4", PR], 0)],
-     W("Rule 4: the temperature will climb past 900 K, a large ΔT, so A-17.",
+     W("Rule 4: the temperature will climb past 900 K, far above 500 K, so A-17.",
        "Rule 7: compression ratio is a volume ratio: v<sub>r2</sub> = v<sub>r1</sub>/18."), 7)
 card("isen", "A fan compresses air isentropically from 100 kPa to 105 kPa at 20 °C.",
      [q(ISO, [KREL + ", k = 1.4", PR, S21], 0)],
-     W("Rule 4: the temperature rises only about 4 °C, a small ΔT, so constant specific heats.",
+     W("Rule 4: the temperature rises only about 4 °C and stays far below 500 K, so constant specific heats.",
        "Rule 7: k-relation with k = 1.4."), 7)
 
 # ------------------------------------------------------------------ is the state fixed? what carries over?
@@ -298,7 +298,7 @@ RULES = [
     ("Water or R-134a?", "Use its own tables in every phase: steam A-4 to A-7, R-134a A-11 to A-13. Never PV = mRT, never cΔT, never the Z chart."),
     ("A gas?", "Ideal gas only when it acts like one. If P is high or T is near the critical temperature, check Z on the compressibility chart (A-15)."),
     ("Noble gas (He, Ar, Ne)?", "Constant c<sub>p</sub> and c<sub>v</sub> from A-2a, at any temperature. k = 1.667."),
-    ("Air?", "Every temperature below about 500 K (440 °F): constant c from A-2a (k = 1.4). Any temperature at or above 500 K: Table A-17. A small ΔT near room temperature stays under the line; a large ΔT usually crosses it. If the problem says \"constant specific heats\" or \"cold-air-standard,\" use constant c."),
+    ("Air?", "Every temperature below about 500 K (440 °F): constant c from A-2a (k = 1.4). Any temperature at or above 500 K: Table A-17. If the problem says \"constant specific heats\" or \"cold-air-standard,\" use constant c."),
     ("N₂, O₂, CO₂, CO, H₂?", "Their own ideal-gas tables, A-18 to A-22. Values are per kmol: divide by M."),
     ("c<sub>v</sub> or c<sub>p</sub>?", "With constant c: Δu = c<sub>v</sub>ΔT and Δh = c<sub>p</sub>ΔT. With a table (A-17 to A-22), read u or h instead. Closed and rigid: Δu. Closed at constant P: Δh. Steady flow: Δh."),
     ("Isentropic?", "Tables: s<sub>2</sub> = s<sub>1</sub>. Constant c: k-relations. A-17: P<sub>r</sub> for a pressure ratio, v<sub>r</sub> for a volume ratio. A-18 to A-22: s̄°<sub>2</sub> = s̄°<sub>1</sub> + R<sub>u</sub> ln(P<sub>2</sub>/P<sub>1</sub>)."),

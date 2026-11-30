@@ -193,9 +193,9 @@ def E4(rng):
                     ["ṁ (kg/s)", "T<sub>2</sub> (K)", "A<sub>2</sub> (m²)"],
                     [("open", True, "Air flows through."), ("steady", True, "Steady operation."), ("adiabatic", True, "Given."), ("noshaft", True, "A diffuser has no shaft or wires."),
                      ("nope", True, "Same height."), ("ideal", True, "Air at low pressure, far above its critical temperature (132.5 K): Z ≈ 1 (rule 2)."),
-                     ("constc", True, f"Rule 4: the air warms only about {dT:.0f} K near room temperature, a small ΔT."),
+                     ("constc", True, f"Rule 4: the air warms only about {dT:.0f} K and stays far below 500 K."),
                      ("lowke", False, "Slowing the air is the diffuser's whole job: the KE change is the main term."),
-                     ("a17", False, f"The temperature changes only about {dT:.0f} K, so constant c is the course rule.")]),
+                     ("a17", False, "The air stays far below 500 K, so constant c is the course rule.")]),
              multi([("ṁ = PAV/(RT)", True, ""), (FIRST_SF, True, ""), ("Δh = c<sub>p</sub>ΔT", True, ""),
                     ("A<sub>1</sub>V<sub>1</sub> = A<sub>2</sub>V<sub>2</sub>", False, "Only for constant density. Air is compressed in a diffuser."),
                     ("Δu = c<sub>v</sub>ΔT", False, "Steady flow uses h.")], FIRST_SF),
@@ -382,8 +382,8 @@ def E8(rng):
                     [("open", True, "Both streams flow through."), ("steady", True, "Steady operation."), ("shell", True, "Heat goes only from refrigerant to air."),
                      ("noshaft", True, "Treat the fan's work as negligible."), ("lowke", True, "Small velocity changes."), ("nope", True, "Height changes are small."),
                      ("r134", True, "Rule 1: R-134a tables (A-13 in, A-11 out)."), ("liqTr", True, "Rule 1: the exit is subcooled liquid."),
-                     ("ideal", True, "Air near 1 atm and room temperature: Z ≈ 1 (rule 2)."), ("constc", True, f"Rule 4: the air warms only {dTa} °C."),
-                     ("r134ideal", False, "Never ideal gas for R-134a (rule 1)."), ("a17", False, "Small ΔT for air: constant c (rule 4).")]),
+                     ("ideal", True, "Air near 1 atm and room temperature: Z ≈ 1 (rule 2)."), ("constc", True, f"Rule 4: the air warms only {dTa} °C and stays far below 500 K."),
+                     ("r134ideal", False, "Never ideal gas for R-134a (rule 1)."), ("a17", False, "The air stays far below 500 K: constant c (rule 4).")]),
              multi([(FIRST_SF, True, ""), ("Δh<sub>air</sub> = c<sub>p</sub>ΔT", True, ""), ("V̇ = ṁRT/P", True, ""),
                     ("Δh<sub>R</sub> = c<sub>p</sub>ΔT for the refrigerant", False, "R-134a changes phase here, and rule 1 says tables."),
                     ("ṁ<sub>air</sub> = ṁ<sub>R</sub>", False, "Separate streams with different flows.")], FIRST_SF),
@@ -410,7 +410,7 @@ def E9(rng):
     stem = (f"Hot exhaust gas from a generator, treated as air, enters a heat-recovery exchanger at {Tg1} K and leaves at {Tg2} K, with a mass flow rate of {mg} kg/s. "
             f"It heats water at 200 kPa from {fT(T3)} to {fT(T4)} for a school's kitchen and showers. Determine (a) the rate of heat recovered, (b) the water flow rate, "
             "and (c) the heat rate you would have computed with constant c<sub>p</sub> = 1.005 kJ/kg·K.")
-    parts = [part("a", "Heat recovered, Q̇ (Table A-17)", "kW", Q, 0.01, 2, [(Qc, "That's the constant-c<sub>p</sub> estimate. Over a drop of several hundred kelvins, use Table A-17 (rule 4).")]),
+    parts = [part("a", "Heat recovered, Q̇ (Table A-17)", "kW", Q, 0.01, 2, [(Qc, "That's the constant-c<sub>p</sub> estimate. The gas enters far above 500 K, so use Table A-17 (rule 4).")]),
              part("b", "Water flow rate, ṁ<sub>w</sub>", "kg/s", mw, 0.01, 2, [(Q / (4.18 * (T4 - T3)) if abs(Q / (4.18 * (T4 - T3)) - mw) > 0.01 * mw else None, "Rule 1: use h<sub>f</sub>@T from Table A-4.")]),
              part("c", "Constant-c<sub>p</sub> estimate of Q̇", "kW", Qc, 0.01, 2, [])]
     steps = [self_step("Find the heat recovered from hot exhaust, the water it can heat, and how far off a constant-c<sub>p</sub> estimate would be."),
@@ -420,9 +420,9 @@ def E9(rng):
                     [("open", True, "Both streams flow through."), ("steady", True, "Steady operation."), ("shell", True, "Heat goes only from gas to water."),
                      ("noshaft", True, "No work."), ("lowke", True, "Small velocity changes."), ("nope", True, "Small height changes."),
                      ("ideal", True, "Hot exhaust near 1 atm: far above air's critical point, Z ≈ 1 (rule 2)."),
-                     ("a17", True, f"Rule 4: the gas cools by {Tg1 - Tg2} K, a large ΔT, so Table A-17."),
+                     ("a17", True, f"Rule 4: the gas enters at {Tg1} K, above 500 K, so Table A-17."),
                      ("liqT", True, "Rule 1: the water stays liquid at 200 kPa: h ≈ h<sub>f</sub>@T (Table A-4)."),
-                     ("constc", False, "Not for a ΔT this large. Part (c) shows how far off it is."), ("cpwater", False, "Tables for water (rule 1).")]),
+                     ("constc", False, "Not for air above 500 K. Part (c) shows how far off it is."), ("cpwater", False, "Tables for water (rule 1).")]),
              multi([(FIRST_SF, True, ""), ("Q̇ = ṁ<sub>g</sub>(h<sub>1</sub> − h<sub>2</sub>), h from A-17", True, ""), ("Q̇ = ṁ<sub>w</sub>(h<sub>4</sub> − h<sub>3</sub>), h<sub>f</sub>@T from A-4", True, ""),
                     ("Q̇ = ṁ<sub>g</sub>c<sub>p</sub>(T<sub>1</sub> − T<sub>2</sub>), for part (c) only", True, ""), ("T<sub>4</sub> = T<sub>2</sub>", False, "The streams don't have to leave at the same temperature.")], FIRST_SF),
              hx_terms(["ṁ<sub>g</sub>h<sub>1</sub>", "ṁ<sub>w</sub>h<sub>3</sub>"], ["ṁ<sub>g</sub>h<sub>2</sub>", "ṁ<sub>w</sub>h<sub>4</sub>"],
@@ -435,7 +435,7 @@ def E9(rng):
              mc(8, "Why does the constant-c<sub>p</sub> estimate come out low?",
                 ["Air's c<sub>p</sub> rises with temperature, and this gas is far hotter than the 300 K where 1.005 applies",
                  "Because the gas isn't really air", "Because water's c is larger", "It shouldn't: the two must agree"],
-                0, "Between 400 and 900 K, air's c<sub>p</sub> runs from about 1.01 kJ/kg·K at 400 K to about 1.12 at 900 K. That's why rule 4 sends large ΔT to A-17.")]
+                0, "Between 400 and 900 K, air's c<sub>p</sub> runs from about 1.01 kJ/kg·K at 400 K to about 1.12 at 900 K. That's why rule 4 sends air above 500 K to A-17.")]
     return stem, parts, steps, None, {k: v for k, v in locals().items() if isinstance(v, (int, float, str)) and k not in ('stem',)}
 
 # =================================================================== Ch. 6 second law
@@ -630,7 +630,7 @@ def E14(rng):
                     ["h<sub>2s</sub> (kJ/kg)", "Ẇ<sub>in</sub> (kW)", "T<sub>2a</sub> (K)", "Ṡ<sub>gen</sub> (kW/K)"],
                     [("open", True, "Air flows through."), ("steady", True, "Steady operation."), ("adiabatic", True, "Given."), ("lowke", True, "No velocities given."), ("nope", True, "Same height."),
                      ("ideal", True, "Air at modest pressure, far above its critical temperature: Z ≈ 1 (rule 2)."),
-                     ("a17", True, "Rule 4: the air heats by a few hundred kelvins, and the problem asks for variable specific heats."),
+                     ("a17", True, "Rule 4: the air heats past 500 K, and the problem asks for variable specific heats."),
                      ("isen", True, "For the comparison compressor: s<sub>2s</sub> = s<sub>1</sub>."),
                      ("constc", False, "Not for this ΔT, and the problem says variable specific heats."), ("rev", False, "η &lt; 1: the real compressor is irreversible.")]),
              multi([(FIRST_SF, True, ""), ("P<sub>r2</sub> = P<sub>r1</sub>(P<sub>2</sub>/P<sub>1</sub>)", True, ""), ("η<sub>C</sub> = (h<sub>2s</sub> − h<sub>1</sub>)/(h<sub>2a</sub> − h<sub>1</sub>)", True, ""),
@@ -869,7 +869,7 @@ def E20(rng):
              dia("Which P-v diagram is the Brayton cycle?", CYC_PV, 3, "Brayton: two isentropes joined by two constant-pressure lines."),
              assume([f"r<sub>p</sub> = {rp}", f"T<sub>1</sub> = {T1} K, T<sub>3</sub> = {T3} K"], ["h<sub>2</sub> (kJ/kg)", "h<sub>4</sub> (kJ/kg)", "w<sub>net</sub> (kJ/kg)", "η<sub>th</sub> (%)"],
                     [("open", True, "Each device is a control volume."), ("steady", True, "Steady operation."),
-                     ("airstd", True, f"Rule 4: the temperature spans about {T3 - T1} K, a large ΔT, and the problem asks for variable specific heats."),
+                     ("airstd", True, f"Rule 4: the air reaches {T3} K, far above 500 K, and the problem asks for variable specific heats."),
                      ("isen", True, "Ideal cycle.", "The compressor and turbine are isentropic (reversible and adiabatic)."), ("lowke", True, "Small KE changes."), ("nope", True, "Same height."),
                      ("coldair", False, "The problem asks for variable specific heats."), ("closed", False, "Open, steady-flow devices.")]),
              multi([("P<sub>r2</sub> = P<sub>r1</sub>r<sub>p</sub>, P<sub>r4</sub> = P<sub>r3</sub>/r<sub>p</sub>", True, ""), ("w = Δh for each device", True, ""),
