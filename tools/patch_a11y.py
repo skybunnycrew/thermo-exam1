@@ -7,6 +7,7 @@ index.html
   A small focus keeper watches #app: when the focused control is removed (e.g. "Compare with a model
   summary", "Next: step 2", "Guided" on a problem card, "← All problems") and nothing else took focus,
   it moves focus to the new content: the heading of a new step or view, else its first control.
+- Keyboard focus is kept clear of the sticky tab bar and practice-exam bar (scroll-padding-top).
 - Text boxes, menus, and text areas get a 3:1 border (var(--muted) in place of var(--line)); so do the
   sketch-choice cards, whose radio buttons are hidden.
 
@@ -85,6 +86,8 @@ def patch_index(path):
     for a, b in CSS_INDEX:
         assert s.count(a) == 1, (path, a[:60])
         s = s.replace(a, b)
+    i = s.find("</style>")   # keep a focused control clear of the sticky tab bar (and the practice-exam bar): WCAG 2.4.11
+    s = s[:i] + "html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}html:has(.exambar){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 130px)}" + s[i:]
     i = s.rfind("</script>")
     s = s[:i] + FOCUS_KEEPER + s[i:]
     open(path, "w", encoding="utf-8").write(s)
