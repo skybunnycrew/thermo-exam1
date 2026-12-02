@@ -116,12 +116,12 @@ main .wrap{display:grid;gap:18px}
 .fq.cur{box-shadow:0 0 0 3px var(--c)}
 .fq.cur::after{content:attr(data-tag);position:absolute;top:-12px;right:10px;background:var(--c);color:var(--c-ink);font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .fq.on.act{background:var(--t);color:var(--t-ink)}
-#v-flowchart.tracing .fq.ahead{opacity:.6}
-#v-flowchart.tracing .fq.skip{opacity:.38}
+#v-flowchart.tracing .fq.ahead{opacity:.92}
+#v-flowchart.tracing .fq.skip{opacity:.92;filter:grayscale(1);border-style:dashed}
 .tgt.on .fcard{border-color:var(--c);box-shadow:inset 5px 0 0 var(--c)}
-#v-flowchart.tracing .tgt.fold:not(.peek) .fcard{max-height:4.6em;overflow:hidden;opacity:.5;cursor:pointer;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+#v-flowchart.tracing .tgt.fold:not(.peek) .fcard{max-height:4.6em;overflow:hidden;opacity:.92;filter:grayscale(1);cursor:pointer;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
 #v-flowchart.tracing .tgt.fold:not(.peek)::after{content:"Tap to open";position:absolute;right:12px;bottom:6px;font-size:.76rem;font-weight:700;color:var(--muted)}
-#v-flowchart.tracing .tgt.fold.peek .fcard{opacity:.85}
+#v-flowchart.tracing .tgt.fold.peek .fcard{opacity:1;filter:grayscale(1)}
 #v-flowchart table.gas tr[data-a]{cursor:pointer}
 #v-flowchart table.gas tr[data-a]:hover td{background:var(--bg)}
 #v-flowchart table.gas tr.pick td{background:var(--c);color:var(--c-ink)}
@@ -132,7 +132,7 @@ main .wrap{display:grid;gap:18px}
 .wires path.on{stroke-width:3.2}
 .wires .dim{opacity:.28}
 .secjoin.on{color:var(--c)}
-#v-flowchart.tracing .secjoin:not(.on){opacity:.4}
+#v-flowchart.tracing .secjoin:not(.on){opacity:.92;filter:grayscale(1)}
 .law2wrap .fq{max-width:34rem}
 .fr > .fq{justify-self:start;width:100%;max-width:24rem}
 #v-flowchart.wide .law2wrap{padding-left:21px}
@@ -183,7 +183,7 @@ table.cov td:first-child{width:40%}
 .chip.done{background:var(--t);border-color:var(--c);color:var(--t-ink)}
 .chip.miss{background:var(--t);border:1.5px dashed var(--c);color:var(--t-ink)}
 .maplegend{margin-top:-4px}
-.chip.skip{opacity:.4}
+.chip.skip{opacity:.92;filter:grayscale(1);border-style:dashed}
 @media (max-width:760px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stepbar{display:flex;gap:4px}
 .stepbar span{flex:1;height:6px;border-radius:3px;background:var(--surface-2)}
@@ -214,7 +214,7 @@ table.cov td:first-child{width:40%}
 footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:.84rem;color:var(--muted)}
 footer .wrap{display:grid;gap:6px}
 @media (prefers-reduced-motion: no-preference){.step.new{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
-</style>
+.wires text.dim{opacity:.9}/* a11y pass Dec 1 2026 */</style>
 </head>
 <body>
 <header class="band"><div class="wrap">

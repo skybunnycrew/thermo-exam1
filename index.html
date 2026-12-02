@@ -152,7 +152,7 @@ ul.clean{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .opt .why{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
 .opt .s{font-weight:700}
 .diagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:10px}
-.diagrid .opt{flex-direction:column;align-items:stretch;padding:8px;position:relative}
+.diagrid .opt{flex-direction:column;align-items:stretch;padding:8px;position:relative;border-color:var(--muted)}
 .diagrid .opt input{position:absolute;opacity:0;pointer-events:none}
 .diagrid .opt:has(input:checked),.diagrid .opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .diagrid .opt:has(input:focus-visible){outline:3px solid var(--accent-text);outline-offset:2px}
@@ -177,22 +177,22 @@ svg.dia .iso{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:1rem;min-height:40px;position:relative}
 .chip[aria-pressed="true"]{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--accent-text);color:var(--muted);background:var(--surface)}
 .chip.right{border-color:var(--ok)} .chip.wrong{border-color:var(--bad);border-width:2px} .chip.near{border-color:var(--near);border-width:2px}
-.term select{font-size:.78rem;max-width:11rem;border:1px solid var(--line);border-radius:6px;padding:4px;background:var(--bg)}
+.term select{font-size:.78rem;max-width:11rem;border:1px solid var(--muted);border-radius:6px;padding:4px;background:var(--bg)}
 .termfb{font-size:.82rem;max-width:14rem;text-align:center}
 .props{width:100%;border-collapse:collapse;font-size:.95rem}
 .props th{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
 .props td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .props input{width:7.5rem}
-input.n{border:1px solid var(--line);border-radius:6px;padding:8px 9px;background:var(--bg);min-height:40px;font-variant-numeric:tabular-nums;max-width:100%}
+input.n{border:1px solid var(--muted);border-radius:6px;padding:8px 9px;background:var(--bg);min-height:40px;font-variant-numeric:tabular-nums;max-width:100%}
 input.n.right{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset} input.n.wrong{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
-select.t{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--bg);min-height:40px}
+select.t{border:1px solid var(--muted);border-radius:6px;padding:8px;background:var(--bg);min-height:40px}
 .parts{display:grid;gap:12px}
 .partrow{display:grid;gap:6px}
 .partrow label{font-weight:700}
 .partrow .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .calc{display:grid;gap:4px;font-variant-numeric:tabular-nums}
 .calc div{padding:3px 0}
-textarea{width:100%;min-height:4.5rem;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
+textarea{width:100%;min-height:4.5rem;border:1px solid var(--muted);border-radius:8px;padding:8px;background:var(--bg)}
 .ctx{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--r) var(--r) 0;padding:14px 16px;display:grid;gap:8px}
 .ctx .q{font-weight:700}
 .worked .wstep{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
@@ -1863,6 +1863,42 @@ document.addEventListener("change", e => {
   if (t.type === "radio" && t.closest(".diagrid, .seg")) $$(`input[name="${t.name}"]`).forEach(x => x.parentElement.classList.toggle("sel", x.checked));
 });
 renderBand(); renderPrivacy(); route();
+
+/* a11y pass Dec 1 2026 */
+/* ---------- focus keeper: keep keyboard focus near the work when the page redraws ---------- */
+(() => {
+  let last = null;
+  document.addEventListener("focusin", e => { last = e.target; });
+  const FOCUSABLE = "button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex='-1'])";
+  const visible = n => n && n.getClientRects().length > 0;
+  const focusOn = n => {
+    if (n.matches("h1,h2,h3") && !n.hasAttribute("tabindex")) n.setAttribute("tabindex", "-1");
+    n.focus({preventScroll:true});
+    const r = n.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) n.scrollIntoView({block:"nearest"});
+  };
+  new MutationObserver(muts => {
+    const a = document.activeElement;
+    if (a && a !== document.body) return;            // something has focus already
+    if (!last || document.contains(last)) return;     // the focused control is still on the page
+    const added = [];
+    for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1 && document.contains(n)) added.push(n);
+    // 1. a new step card or view section: its heading
+    for (const n of added) {
+      const h = n.matches("h1,h2,h3") ? n : n.querySelector("h1,h2,h3");
+      if (h && visible(h) && (n.matches(".step,section,.ptitle") || n.querySelector(".step,.ptitle"))) { focusOn(h); last = h; return; }
+    }
+    // 2. else the first control in what was just added
+    for (const n of added) {
+      const c = n.matches(FOCUSABLE) ? n : n.querySelector(FOCUSABLE);
+      if (c && visible(c)) { focusOn(c); return; }
+    }
+    // 3. else the first heading or control in #app
+    const app = document.getElementById("app");
+    const h = app && app.querySelector("h2,h3");
+    if (h && visible(h)) focusOn(h);
+  }).observe(document.getElementById("app"), {childList:true, subtree:true});
+})();
 </script>
 
 </body>
